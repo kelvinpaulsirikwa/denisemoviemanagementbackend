@@ -11,6 +11,7 @@ class Studio extends Model
 
     protected $fillable = [
         'name',
+        'description',
         'owner_id',
         'email',
         'phone_number',
@@ -24,6 +25,6 @@ class Studio extends Model
 
     public function movies()
     {
-        return $this->hasMany(Movie::class, 'company_id');
+        return $this->hasMany(Movie::class, 'studio_id');
     }
 }

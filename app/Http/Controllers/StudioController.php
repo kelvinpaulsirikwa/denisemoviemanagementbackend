@@ -49,7 +49,7 @@ class StudioController extends Controller
 
     public function show(Studio $studio)
     {
-        $studio->load(['owner', 'movies']);
+        $studio->load(['owner', 'movies.category', 'movies.movieParts']);
         return view('admin.studios.show', compact('studio'));
     }
 

@@ -27,7 +27,7 @@ class MovieController extends Controller
                 ->with('error', 'No studio associated with your account.');
         }
 
-        $movies = Movie::where('company_id', $studio->id)
+        $movies = Movie::where('studio_id', $studio->id)
             ->with(['category', 'movieParts'])
             ->orderBy('created_at', 'desc')
             ->paginate(10);
@@ -75,7 +75,7 @@ class MovieController extends Controller
         Movie::create([
             'title' => $request->title,
             'category_id' => $request->category_id,
-            'company_id' => $studio->id,
+            'studio_id' => $studio->id,
             'description' => $request->description,
             'trailer_url' => $trailerPath,
             'release_year' => $request->release_year,
@@ -90,7 +90,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -103,7 +103,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -116,7 +116,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -157,7 +157,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -187,7 +187,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -204,7 +204,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -216,7 +216,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id) {
+        if (!$studio || $movie->studio_id !== $studio->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -246,7 +246,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id || $part->movie_id !== $movie->id) {
+        if (!$studio || $movie->studio_id !== $studio->id || $part->movie_id !== $movie->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -258,7 +258,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id || $part->movie_id !== $movie->id) {
+        if (!$studio || $movie->studio_id !== $studio->id || $part->movie_id !== $movie->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -270,7 +270,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id || $part->movie_id !== $movie->id) {
+        if (!$studio || $movie->studio_id !== $studio->id || $part->movie_id !== $movie->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -309,7 +309,7 @@ class MovieController extends Controller
         $user = auth()->user();
         $studio = Studio::where('owner_id', $user->id)->first();
         
-        if (!$studio || $movie->company_id !== $studio->id || $part->movie_id !== $movie->id) {
+        if (!$studio || $movie->studio_id !== $studio->id || $part->movie_id !== $movie->id) {
             abort(403, 'Unauthorized action.');
         }
 

@@ -11,6 +11,7 @@ class MoviePart extends Model
 
     protected $fillable = [
         'movie_id',
+        'title',
         'part_type',
         'part_number',
         'video_url',

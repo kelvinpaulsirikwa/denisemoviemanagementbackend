@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ApiUserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ApiStudioController;
+use App\Http\Controllers\ApiMovieController;
+use App\Http\Controllers\WatchlistController;
+use App\Http\Controllers\StreamingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,16 +23,6 @@ use App\Http\Controllers\ApiStudioController;
 // Public routes
 Route::post('/login', [ApiUserController::class, 'login']);
 
-// Public category routes (no authentication required)
-Route::get('/categories', [CategoryController::class, 'index']);
-Route::get('/categories/{id}', [CategoryController::class, 'show']);
-Route::get('/categories/{id}/movies', [CategoryController::class, 'movies']);
-
-// Public studio routes (no authentication required)
-Route::get('/studios', [ApiStudioController::class, 'index']);
-Route::get('/studios/{id}', [ApiStudioController::class, 'show']);
-Route::get('/studios/{id}/movies', [ApiStudioController::class, 'movies']);
-
 // Protected routes (require authentication)
 Route::middleware('auth:sanctum')->group(function () {
     // Authentication routes
@@ -42,6 +35,36 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/users/{id}', [ApiUserController::class, 'show']);
     Route::put('/users/{id}', [ApiUserController::class, 'update']);
     Route::delete('/users/{id}', [ApiUserController::class, 'destroy']);
+    
+    // Watchlist routes
+    Route::get('/watchlist', [WatchlistController::class, 'index']);
+    Route::post('/watchlist/add', [WatchlistController::class, 'add']);
+    Route::delete('/watchlist/{movie_id}', [WatchlistController::class, 'remove']);
+    Route::get('/watchlist/check/{movie_id}', [WatchlistController::class, 'check']);
+
+    // Category routes (require authentication)
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/categories/{id}', [CategoryController::class, 'show']);
+    Route::get('/categories/{id}/movies', [CategoryController::class, 'movies']);
+
+    // Studio routes (require authentication)
+    Route::get('/studios', [ApiStudioController::class, 'index']);
+    Route::get('/studios/{id}', [ApiStudioController::class, 'show']);
+    Route::get('/studios/{id}/movies', [ApiStudioController::class, 'movies']);
+
+    // Movie routes (require authentication)
+    Route::get('/movies', [ApiMovieController::class, 'index']);
+    Route::get('/movies/search', [ApiMovieController::class, 'search']);
+    Route::get('/movies/{id}', [ApiMovieController::class, 'show']);
+    Route::get('/movies/{id}/stream', [ApiMovieController::class, 'stream']);
+    Route::get('/movies/{id}/parts', [ApiMovieController::class, 'getMovieParts']);
+    Route::get('/movies/{id}/trailer', [ApiMovieController::class, 'getMovieTrailer']);
+
+    // Streaming routes (require authentication)
+    Route::get('/stream/{movieId}/video', [StreamingController::class, 'streamVideo']);
+    Route::get('/stream/{movieId}/hls', [StreamingController::class, 'generateHLS']);
+    Route::get('/stream/part/{partId}/video', [StreamingController::class, 'streamPartVideo']);
+    Route::get('/trailer/{movieId}/stream', [StreamingController::class, 'streamTrailer']);
 });
 
 // Default Laravel user route (can be removed if not needed)

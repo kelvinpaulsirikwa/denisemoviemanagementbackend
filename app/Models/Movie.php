@@ -12,10 +12,14 @@ class Movie extends Model
     protected $fillable = [
         'title',
         'category_id',
-        'company_id',
+        'studio_id',
         'description',
         'trailer_url',
         'release_year',
+        'duration',
+        'rating',
+        'poster_url',
+        'video_url',
     ];
 
     public function category()
@@ -25,10 +29,15 @@ class Movie extends Model
 
     public function studio()
     {
-        return $this->belongsTo(Studio::class, 'company_id');
+        return $this->belongsTo(Studio::class, 'studio_id');
     }
 
     public function movieParts()
+    {
+        return $this->hasMany(MoviePart::class, 'movie_id');
+    }
+
+    public function parts()
     {
         return $this->hasMany(MoviePart::class, 'movie_id');
     }

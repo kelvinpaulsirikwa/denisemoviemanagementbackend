@@ -83,7 +83,7 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = Category::select('id', 'name', 'description', 'created_at', 'updated_at')
+        $categories = Category::select('id', 'name', 'created_at', 'updated_at')
             ->orderBy('name', 'asc')
             ->paginate(20);
 
@@ -141,7 +141,7 @@ class CategoryController extends Controller
      */
     public function show($id)
     {
-        $category = Category::select('id', 'name', 'description', 'created_at', 'updated_at')
+        $category = Category::select('id', 'name', 'created_at', 'updated_at')
             ->find($id);
 
         if (!$category) {
@@ -262,7 +262,7 @@ class CategoryController extends Controller
         $validator = Validator::make($request->all(), [
             'page' => 'sometimes|integer|min:1',
             'per_page' => 'sometimes|integer|min:1|max:100',
-            'sort' => 'sometimes|in:title,release_date,created_at',
+            'sort' => 'sometimes|in:title,release_year,created_at',
             'order' => 'sometimes|in:asc,desc',
         ]);
 
@@ -280,7 +280,7 @@ class CategoryController extends Controller
         $order = $request->get('order', 'asc');
 
         $movies = Movie::where('category_id', $id)
-            ->select('id', 'title', 'description', 'release_date', 'duration', 'rating', 'poster_url', 'studio_id', 'category_id', 'created_at', 'updated_at')
+            ->select('id', 'title', 'description', 'release_date', 'duration', 'rating', 'poster_url', 'video_url', 'trailer_url', 'category_id', 'studio_id', 'created_at', 'updated_at')
             ->orderBy($sort, $order)
             ->paginate($perPage, ['*'], 'page', $page);
 
@@ -289,8 +289,7 @@ class CategoryController extends Controller
             'data' => [
                 'category' => [
                     'id' => $category->id,
-                    'name' => $category->name,
-                    'description' => $category->description
+                    'name' => $category->name
                 ],
                 'movies' => $movies->items(),
                 'pagination' => [

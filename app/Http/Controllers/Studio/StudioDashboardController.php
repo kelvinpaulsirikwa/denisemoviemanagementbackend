@@ -27,7 +27,7 @@ class StudioDashboardController extends Controller
         }
 
         // Get all movies for this studio
-        $movies = Movie::where('company_id', $studio->id)->get();
+        $movies = Movie::where('studio_id', $studio->id)->get();
         
         // Calculate stats
         $totalMovies = $movies->count();
@@ -42,7 +42,7 @@ class StudioDashboardController extends Controller
             ->toArray();
 
         // Recent movies
-        $recentMovies = Movie::where('company_id', $studio->id)
+        $recentMovies = Movie::where('studio_id', $studio->id)
             ->orderBy('created_at', 'desc')
             ->take(5)
             ->get();
@@ -57,7 +57,7 @@ class StudioDashboardController extends Controller
         // Movies by category
         $moviesByCategory = Movie::selectRaw('categories.name, COUNT(*) as count')
             ->join('categories', 'movies.category_id', '=', 'categories.id')
-            ->where('movies.company_id', $studio->id)
+            ->where('movies.studio_id', $studio->id)
             ->groupBy('categories.name')
             ->get()
             ->pluck('count', 'name')
@@ -91,7 +91,7 @@ class StudioDashboardController extends Controller
 
         // Movies with most parts
         $moviesWithMostParts = Movie::withCount('movieParts')
-            ->where('company_id', $studio->id)
+            ->where('studio_id', $studio->id)
             ->orderBy('movie_parts_count', 'desc')
             ->take(5)
             ->get();
@@ -102,7 +102,7 @@ class StudioDashboardController extends Controller
             ->count();
 
         // Movies without trailers
-        $moviesWithoutTrailers = Movie::where('company_id', $studio->id)
+        $moviesWithoutTrailers = Movie::where('studio_id', $studio->id)
             ->whereNull('trailer_url')
             ->count();
 

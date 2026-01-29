@@ -105,7 +105,7 @@
                                             <p class="text-xs text-gray-500">Released: {{ $movie->release_year }}</p>
                                             <div class="mt-2">
                                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                                                    {{ $movie->movie_parts->count() }} Parts
+                                                    {{ $movie->movieParts?->count() ?? 0 }} Parts
                                                 </span>
                                             </div>
                                         </div>

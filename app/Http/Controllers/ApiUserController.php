@@ -205,7 +205,6 @@ class ApiUserController extends Controller
      *         response=401,
      *         description="Unauthenticated"
      *     )
-     *     )
      */
     public function user(Request $request)
     {
@@ -243,7 +242,6 @@ class ApiUserController extends Controller
      *     @OA\Response(
      *         response=401,
      *         description="Unauthenticated"
-     *     )
      *     )
      */
     public function logout(Request $request)
@@ -284,7 +282,6 @@ class ApiUserController extends Controller
      *         response=401,
      *         description="Unauthenticated"
      *     )
-     *     )
      */
     public function logoutAll(Request $request)
     {
@@ -317,14 +314,14 @@ class ApiUserController extends Controller
      *         in="query",
      *         description="Page number for pagination",
      *         required=false,
-     *         schema=@OA\Schema(type="integer", example=1)
+     *         @OA\Schema(type="integer", example=1)
      *     ),
      *     @OA\Parameter(
      *         name="per_page",
      *         in="query",
      *         description="Number of items per page",
      *         required=false,
-     *         schema=@OA\Schema(type="integer", example=20)
+     *         @OA\Schema(type="integer", example=20)
      *     ),
      *     @OA\Response(
      *         response=200,
@@ -359,7 +356,6 @@ class ApiUserController extends Controller
      *         response=401,
      *         description="Unauthenticated"
      *     )
-     *     )
      */
     public function index(Request $request)
     {
@@ -392,7 +388,7 @@ class ApiUserController extends Controller
      *         in="path",
      *         description="User ID",
      *         required=true,
-     *         schema=@OA\Schema(type="integer", example=1)
+     *         @OA\Schema(type="integer", example=1)
      *     ),
      *     @OA\Response(
      *         response=200,
@@ -420,7 +416,6 @@ class ApiUserController extends Controller
      *     @OA\Response(
      *         response=401,
      *         description="Unauthenticated"
-     *     )
      *     )
      */
     public function show($id)
@@ -454,7 +449,7 @@ class ApiUserController extends Controller
      *         in="path",
      *         description="User ID",
      *         required=true,
-     *         schema=@OA\Schema(type="integer", example=1)
+     *         @OA\Schema(type="integer", example=1)
      *     ),
      *     @OA\RequestBody(
      *         @OA\MediaType(
@@ -485,7 +480,7 @@ class ApiUserController extends Controller
      *                 @OA\Property(property="createdat", type="string", example="2026-01-28T10:00:00Z"),
      *                 @OA\Property(property="created_at", type="string", example="2026-01-28T10:00:00Z"),
      *                 @OA\Property(property="updated_at", type="string", example="2026-01-28T10:00:00Z")
-     *                 )
+     *             )
      *         )
      *     ),
      *     @OA\Response(
@@ -507,8 +502,6 @@ class ApiUserController extends Controller
      *                 type="object"
      *             )
      *         )
-     *     )
-     *     )
      *     )
      */
     public function update(Request $request, $id)
@@ -581,7 +574,7 @@ class ApiUserController extends Controller
      *         in="path",
      *         description="User ID",
      *         required=true,
-     *         schema=@OA\Schema(type="integer", example=1)
+     *         @OA\Schema(type="integer", example=1)
      *     ),
      *     @OA\Response(
      *         response=200,
@@ -598,7 +591,6 @@ class ApiUserController extends Controller
      *     @OA\Response(
      *         response=401,
      *         description="Unauthenticated"
-     *     )
      *     )
      */
     public function destroy($id)

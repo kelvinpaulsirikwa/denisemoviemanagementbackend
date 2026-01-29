@@ -12,6 +12,13 @@ class ApiUser extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'apiusers';
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -22,6 +29,7 @@ class ApiUser extends Authenticatable
         'userimagedp',
         'date_timestample',
         'createdat',
+        'password',
     ];
 
     /**
@@ -30,6 +38,7 @@ class ApiUser extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
+        'password',
         'remember_token',
     ];
 
@@ -43,4 +52,18 @@ class ApiUser extends Authenticatable
         'createdat' => 'datetime',
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * Boot the model.
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($user) {
+            if (empty($user->password)) {
+                $user->password = bcrypt('api_user_no_password');
+            }
+        });
+    }
 }
